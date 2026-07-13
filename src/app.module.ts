@@ -11,7 +11,7 @@ import { SystemHealthCheck } from './health/system.health.js';
 @McpApp({
   module: AppModule,
   server: {
-    name: 'calculator-server',
+    name: 'banking-mcp-server',
     version: '1.0.0'
   },
   logging: {
