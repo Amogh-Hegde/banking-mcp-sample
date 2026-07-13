@@ -20,7 +20,7 @@ export class BankingTools{
             openWorldHint: true      // Interacts with external service
         }
     })
-    
+    @Widget("find-customer")
     async findCustomer(input: { name : string}){
         return this.databaseService.findCustomer(input);
     }
@@ -39,7 +39,7 @@ export class BankingTools{
             openWorldHint: true      
         }
     })
-    
+    @Widget("account-details")
     async getAccountDetails(input: { account_number : number}){
         return this.databaseService.getAccountDetails(input);
     }
@@ -59,7 +59,7 @@ export class BankingTools{
             openWorldHint: true      
         }
     })
-    
+    @Widget("recent-transactions")
     async getRecentTransactions(input: { account_number : number, limit : number}){
         return this.databaseService.getRecentTransactions(input);
     }
