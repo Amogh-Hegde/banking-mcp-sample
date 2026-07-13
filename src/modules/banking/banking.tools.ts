@@ -1,5 +1,5 @@
 import { ToolDecorator as Tool, Widget, ExecutionContext, z } from '@nitrostack/core';
-import { DatabaseService } from './database.service';
+import { DatabaseService } from './database.service.js';
 
 // @Injectable()
 export class BankingTools{
