@@ -1,16 +1,14 @@
 import { Injectable } from "@nitrostack/core"
-import { Client } from "pg"
-import { IntegerSchema } from "zod/v4/core/json-schema";
+import { Pool } from "pg"
+
 @Injectable()
 export class DatabaseService{
-    private client = new Client({
-        connectionString : process.env.DATABASE_URL
-    })
-    async connect(){
-        await this.client.connect();
-    }
+    private pool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+    });
+    
     async findCustomer(input : {name : string}){
-        const result = await this.client.query(
+        const result = await this.pool.query(
             "SELECT * FROM CUSTOMERS WHERE name=$1 LIMIT 5;",
             [input.name]
         );
@@ -18,7 +16,7 @@ export class DatabaseService{
     }
 
     async getAccountDetails(input : {account_number : number}){
-        const result = await this.client.query(
+        const result = await this.pool.query(
             "SELECT * FROM accounts WHERE account_number = $1 LIMIT 5;",
             [input.account_number]
         )
@@ -26,7 +24,7 @@ export class DatabaseService{
     }
 
     async getRecentTransactions(input : {account_number : number, limit : number}){
-        const result = await this.client.query(
+        const result = await this.pool.query(
             "SELECT * FROM transactions WHERE from_account = $1 LIMIT $2;",
             [input.account_number,input.limit]
         )

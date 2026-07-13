@@ -1,19 +1,10 @@
 import { ToolDecorator as Tool, Widget, ExecutionContext, z } from '@nitrostack/core';
 import { DatabaseService } from './database.service.js';
+import { Injectable } from '@nitrostack/core';
 
-// @Injectable()
+@Injectable({ deps: [DatabaseService] })
 export class BankingTools{
-    // constructor(
-    //     private databaseService: DatabaseService
-    // ) {
-    //     console.log("DatabaseService =", this.databaseService);
-    // }
-
-    private databaseService = new DatabaseService();
-
-    constructor(){
-        this.databaseService.connect().catch(console.error);
-    }
+    constructor(private readonly databaseService: DatabaseService){ }
 
     @Tool({
         name: 'Find Customer',
