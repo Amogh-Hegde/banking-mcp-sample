@@ -58,7 +58,8 @@ export class BankingTools{
         title: 'Get recent transactions',
         description: 'retrieve recent transactions of a particular account',
         inputSchema: z.object({
-            account_number: z.number()
+            account_number: z.number(),
+            limit : z.number()
         }),
         annotations: {
             destructiveHint: false,  
