@@ -7,7 +7,7 @@ export class BankingTools{
     constructor(private readonly databaseService: DatabaseService){ }
 
     @Tool({
-        name: 'Find Customer',
+        name: 'find_customer',
         title: 'Find Customer',
         description: 'find customers using given name',
         inputSchema: z.object({
@@ -26,7 +26,7 @@ export class BankingTools{
     }
 
     @Tool({
-        name: 'Get Account Details',
+        name: 'account_details',
         title: 'Get Account Details',
         description: 'Get details of a particular account',
         inputSchema: z.object({
@@ -45,7 +45,7 @@ export class BankingTools{
     }
 
     @Tool({
-        name: 'Get recent transactions',
+        name: 'recent_transactions',
         title: 'Get recent transactions',
         description: 'retrieve recent transactions of a particular account',
         inputSchema: z.object({
