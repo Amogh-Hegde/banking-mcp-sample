@@ -14,10 +14,10 @@ export class BankingTools{
             name: z.string()
         }),
         annotations: {
-            destructiveHint: false,  // Doesn't destroy data
-            idempotentHint: true,   // Each call sends a new email
-            readOnlyHint: true,     // Creates an email
-            openWorldHint: true      // Interacts with external service
+            destructiveHint: false,  
+            idempotentHint: true,   
+            readOnlyHint: true,   
+            openWorldHint: true      
         }
     })
     
@@ -59,7 +59,7 @@ export class BankingTools{
             openWorldHint: true      
         }
     })
-    
+   
     async getRecentTransactions(input: { account_number : number, limit : number}){
         return this.databaseService.getRecentTransactions(input);
     }
