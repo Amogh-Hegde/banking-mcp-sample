@@ -12,7 +12,7 @@ export class DatabaseService{
             "SELECT * FROM CUSTOMERS WHERE name=$1 LIMIT 5;",
             [input.name]
         );
-        return result.rows;
+        return {customer: result.rows};
     }
 
     async getAccountDetails(input : {account_number : number}){
@@ -20,7 +20,7 @@ export class DatabaseService{
             "SELECT * FROM accounts WHERE account_number = $1 LIMIT 5;",
             [input.account_number]
         )
-        return result.rows;
+        return {account : result.rows};
     }
 
     async getRecentTransactions(input : {account_number : number, limit : number}){
@@ -28,6 +28,6 @@ export class DatabaseService{
             "SELECT * FROM transactions WHERE from_account = $1 LIMIT $2;",
             [input.account_number,input.limit]
         )
-        return result.rows;
+        return {transactions: result.rows};
     }
 }
